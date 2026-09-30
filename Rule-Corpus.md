@@ -4,28 +4,35 @@
 
 ## Distribution
 
-**Snapshot measured 2026-08-20** by walking the repository tree. This is a dated
-observation, not a live claim — it will age, and that is fine. For the current
-figure read `INDEX.json`, which is generated from the corpus, or the README
-badge, which the CI stamp keeps in sync.
+**Snapshot measured 2026-09-30** (release 2.0.0) by walking the repository tree.
+This is a dated observation, not a live claim — it will age, and that is fine. For
+the current figure read `INDEX.json`, which is generated from the corpus, or the
+README badge, which the CI stamp keeps in sync.
 
 | Tactic directory | Rules |
 |---|---:|
-| `initial_access` | 60 |
-| `execution` | 38 |
-| `impact` | 30 |
-| `credential_access` | 29 |
+| `initial_access` | 56 |
+| `execution` | 43 |
+| `credential_access` | 35 |
+| `impact` | 33 |
 | `collection` | 23 |
-| `defense_evasion` | 16 |
-| `privilege_escalation` | 11 |
+| `stealth` | 21 |
+| `privilege_escalation` | 12 |
+| `command_and_control` | 12 |
+| `resource_development` | 10 |
+| `persistence` | 9 |
 | `code_review` | 9 |
-| `exfiltration` | 9 |
-| `command_and_control` | 8 |
-| `lateral_movement` | 6 |
-| `persistence` | 6 |
-| `resource_development` | 5 |
-| `discovery` | 3 |
-| **Total** | **253** |
+| `lateral_movement` | 8 |
+| `exfiltration` | 8 |
+| `discovery` | 7 |
+| `defense_impairment` | 7 |
+| `reconnaissance` | 1 |
+| **Total** | **294** |
+
+There is no `defense_evasion` directory any more. ATT&CK v19 split Defense Evasion
+into Stealth (TA0005) and Defense Impairment (TA0112), and each rule moved to the
+tactic ATT&CK assigns to its technique. The previous snapshot (2026-08-20, 253
+rules) predates that split.
 
 The shape is lopsided on purpose: `initial_access` and `execution` together are
 roughly a third of the corpus, because that is where the observed activity feeding
@@ -49,6 +56,19 @@ for example `initial_access/observed_cl0p_t1190.yml`. The `observed_` prefix is
 load-bearing: it marks a rule derived from reported activity, as distinct from a
 generic technique rule. A rule without it makes no attribution claim.
 
+When several actors' rules turned out to share one detection logic, they were
+merged into one rule named
+
+```
+<tactic>/observed_shared_<technique>_<pattern>.yml
+```
+
+for example `exfiltration/observed_shared_t1567_file_sharing_host_burst.yml`. A
+shared rule carries every member actor's tag and references, and lists the ids it
+replaced under `related` with `type: merged`, so a deployment that pinned an old id
+can still find it. Its logic is a generic pattern, not the documented tradecraft of
+each listed actor.
+
 ## What keeps the corpus honest
 
 | Check | Where | What it prevents |
@@ -58,6 +78,9 @@ generic technique rule. A rule without it makes no attribution claim.
 | Index consistency | `tests/test_index_consistency.py` | The index drifting from what is on disk |
 | Changelog claim check | `tests/test_changelog_corpus_claim.py` | The changelog stating a rule count the tree does not have |
 | Coverage gate | `scripts/coverage_gate.py` | Silent erosion of test coverage |
+| One rule per detection logic | `tests/test_shared_actor_logic.py` | Two `observed_*` rules shipping the same detection under different actor tags |
+| Strict YAML | `tests/test_no_duplicate_yaml_keys.py` | A repeated key silently dropping part of a rule's detection |
+| ATT&CK taxonomy | `tests/test_attack_v19_taxonomy.py` | Directories or tags drifting from the ATT&CK v19 tactics |
 
 The changelog-claim test is worth calling out. A count written in prose goes stale
 the moment a rule lands, and nobody notices — so the count is asserted against the
