@@ -1,14 +1,14 @@
 # wrg-sigma-rules
 
-A public Sigma detection corpus for observed ransomware and threat actors, shipped as a versioned release and usable three ways: as raw rules, as a Claude Code plugin, or as an MCP server.
+A public Sigma rule corpus for ransomware, threat actors and AI/LLM vulnerabilities, shipped as a versioned release. Use the rules as files, or through the MCP server, which also comes as a Claude Code plugin.
 
-Every rule here is bound to an actor with at least one recorded incident. The prefix `observed_` is a commitment, not decoration.
+Rules come in two kinds. `observed_*` rules cite a specific source: an incident or campaign report, or a published vulnerability advisory. `template_*` rules are general detection shapes to adapt, and make no claim about an actor or an incident.
 
 ## Pages
 
 | Page | What it answers |
 |---|---|
-| [Rule Corpus](Rule-Corpus) | How the corpus is organised, what `observed_` guarantees, and the checks that keep it honest |
+| [Rule Corpus](Rule-Corpus) | How the corpus is organised, what `observed_` means, and the checks that keep it honest |
 | [MCP Tools](MCP-Tools) | The three tools — `draft_rule`, `validate_rule`, `convert_rule` — with their real schemas |
 | [Container](Container) | Pulling and running the MCP server, including an offline session |
 

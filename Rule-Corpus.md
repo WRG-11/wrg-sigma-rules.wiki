@@ -4,41 +4,40 @@
 
 ## Distribution
 
-**Snapshot measured 2026-09-30** (release 2.0.0) by walking the repository tree.
-This is a dated observation, not a live claim — it will age, and that is fine. For
-the current figure read `INDEX.json`, which is generated from the corpus, or the
-README badge, which the CI stamp keeps in sync.
+Snapshot measured 2026-12-25 (`main` at commit `2c518d2`, after release 2.1.0) by walking the
+repository tree. For the current figure read `INDEX.json`, which is generated from the corpus, or the README
+badge, which the CI stamp keeps in sync.
+
+Of the 404 rules, 291 are `observed_*` and 113 are `template_*`.
 
 | Tactic directory | Rules |
 |---|---:|
-| `initial_access` | 56 |
-| `execution` | 43 |
-| `credential_access` | 35 |
-| `impact` | 33 |
-| `collection` | 23 |
-| `stealth` | 21 |
-| `privilege_escalation` | 12 |
-| `command_and_control` | 12 |
-| `resource_development` | 10 |
-| `persistence` | 9 |
+| `initial_access` | 66 |
+| `impact` | 55 |
+| `execution` | 54 |
+| `credential_access` | 38 |
+| `command_and_control` | 31 |
+| `stealth` | 31 |
+| `persistence` | 28 |
+| `collection` | 26 |
+| `privilege_escalation` | 15 |
+| `defense_impairment` | 13 |
+| `exfiltration` | 12 |
 | `code_review` | 9 |
+| `discovery` | 8 |
 | `lateral_movement` | 8 |
-| `exfiltration` | 8 |
-| `discovery` | 7 |
-| `defense_impairment` | 7 |
-| `reconnaissance` | 1 |
-| **Total** | **294** |
+| `resource_development` | 8 |
+| `reconnaissance` | 2 |
+| Total | 404 |
 
 There is no `defense_evasion` directory any more. ATT&CK v19 split Defense Evasion
 into Stealth (TA0005) and Defense Impairment (TA0112), and each rule moved to the
-tactic ATT&CK assigns to its technique. The previous snapshot (2026-08-20, 253
+tactic ATT&CK assigns to its technique. The first snapshot (2026-08-20, 253
 rules) predates that split.
 
-The shape is lopsided on purpose: `initial_access` and `execution` together are
-roughly a third of the corpus, because that is where the observed activity feeding
-it concentrates. `discovery` and `lateral_movement` being thin is a real coverage
-gap, not a rounding artefact — the `threat-coverage-gap-analyzer` skill exists to
-keep that visible.
+The shape is uneven: `initial_access`, `impact` and `execution` together hold 175 of the
+404 rules. `discovery` (8) and `lateral_movement` (8) are thin, which is a real coverage gap. The
+`threat-coverage-gap-analyzer` skill exists to keep that visible.
 
 `code_review` is not an ATT&CK tactic. It holds rules that match on source-level
 patterns rather than telemetry, and it is kept beside the tactic directories rather
@@ -52,9 +51,11 @@ Rules that encode activity attributed to a named actor use:
 <tactic>/observed_<actor>_<technique>.yml
 ```
 
-for example `initial_access/observed_cl0p_t1190.yml`. The `observed_` prefix is
-load-bearing: it marks a rule derived from reported activity, as distinct from a
-generic technique rule. A rule without it makes no attribution claim.
+for example `collection/observed_shinyhunters_t1213.yml`. The `observed_` prefix marks a
+rule derived from a specific, cited source: an incident or campaign report, or a published
+vulnerability advisory. A rule based on an advisory does not mean the flaw was seen
+exploited; its description says which one it is. A `template_*` rule makes no attribution
+claim.
 
 When several actors' rules turned out to share one detection logic, they were
 merged into one rule named
@@ -67,7 +68,8 @@ for example `exfiltration/observed_shared_t1567_file_sharing_host_burst.yml`. A
 shared rule carries every member actor's tag and references, and lists the ids it
 replaced under `related` with `type: merged`, so a deployment that pinned an old id
 can still find it. Its logic is a generic pattern, not the documented tradecraft of
-each listed actor.
+each listed actor. A shared rule that was written for several actors from the start replaced
+nothing, so it has no `related` entry.
 
 ## What keeps the corpus honest
 
